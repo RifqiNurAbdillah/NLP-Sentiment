@@ -1,0 +1,336 @@
+{
+  "generated_at": "2026-12-17 23:47:21",
+  "source": "train.ipynb + evaluasi ulang model lokal pada test set (random_state=42)",
+  "dataset": {
+    "file": "berita-gabungan.csv",
+    "raw": 10038,
+    "missing": 2,
+    "duplicates": 126,
+    "clean": 9910,
+    "label_counts": {
+      "negative": 3128,
+      "neutral": 3232,
+      "positive": 3550
+    },
+    "empty_after_cleaning": 51,
+    "words_avg": 24.9,
+    "words_median": 22.0,
+    "words_max": 489,
+    "length_bins": [
+      {
+        "label": "0–10",
+        "count": 1491,
+        "pct": 15.0
+      },
+      {
+        "label": "11–20",
+        "count": 3054,
+        "pct": 30.8
+      },
+      {
+        "label": "21–40",
+        "count": 4392,
+        "pct": 44.3
+      },
+      {
+        "label": "41–80",
+        "count": 867,
+        "pct": 8.7
+      },
+      {
+        "label": "> 80",
+        "count": 106,
+        "pct": 1.1
+      }
+    ],
+    "samples": [
+      {
+        "text": "@hexagrap_id Melalui Undang-undang ini, pemerintah berupaya mengurangi birokrasi yang memperlambat pertumbuhan ekonomi",
+        "clean_text": "melalui undang-undang ini, pemerintah berupaya mengurangi birokrasi yang memperlambat pertumbuhan ekonomi",
+        "label": "negative",
+        "words": 11
+      },
+      {
+        "text": "@urmoodboostyy @balabalabilibul @prillyyla @prabowo @aniesbaswedan Hahaha emang bner orang desa ga main saham, udah pro rakyat aja lu kritik, itu udah lama pemutihan umkm, ambrukny",
+        "clean_text": "hahaha emang bner orang desa ga main saham, udah pro rakyat aja lu kritik, itu udah lama pemutihan umkm, ambruknya barusan",
+        "label": "neutral",
+        "words": 21
+      },
+      {
+        "text": "Aelah pantes komen2 si pro pada \"yaelah baru 100 hari, sabar\" \"dipikir presiden kayak ketua kelas\" \"mahasew4\" 🙂",
+        "clean_text": "aelah pantes komen2 si pro pada yaelah baru 100 hari, sabar dipikir presiden kayak ketua kelas mahasew4",
+        "label": "positive",
+        "words": 17
+      }
+    ]
+  },
+  "split": {
+    "train": 7928,
+    "val": 991,
+    "test": 991,
+    "strategy": "80/10/10 stratified, random_state=42"
+  },
+  "training": {
+    "epochs": 4,
+    "batch_size": 16,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_fraction": 0.1,
+    "max_length": 128,
+    "seed": 42
+  },
+  "models": {
+    "indobert-p1": {
+      "name": "IndoBERT p1",
+      "base": "indobenchmark/indobert-base-p1",
+      "test": {
+        "accuracy": 0.8507,
+        "correct": 843,
+        "support": 991,
+        "f1_macro": 0.8494,
+        "f1_weighted": 0.8504,
+        "precision_macro": 0.8494,
+        "recall_macro": 0.8495,
+        "precision_weighted": 0.8502,
+        "recall_weighted": 0.8507,
+        "per_class": [
+          {
+            "label": "negative",
+            "precision": 0.8635,
+            "recall": 0.869,
+            "f1": 0.8662,
+            "support": 313
+          },
+          {
+            "label": "neutral",
+            "precision": 0.807,
+            "recall": 0.7895,
+            "f1": 0.7981,
+            "support": 323
+          },
+          {
+            "label": "positive",
+            "precision": 0.8778,
+            "recall": 0.8901,
+            "f1": 0.8839,
+            "support": 355
+          }
+        ],
+        "confusion": [
+          [
+            272,
+            28,
+            13
+          ],
+          [
+            37,
+            255,
+            31
+          ],
+          [
+            6,
+            33,
+            316
+          ]
+        ]
+      },
+      "top_errors": [
+        {
+          "text": "formalitas juga buat apa? sebenarnya ga ada gunanya juga itu kasus dibongkar, gak bakal ada penyelesaian dan aksi yang adil dari para penegak-penegak ",
+          "actual": "neutral",
+          "predicted": "positive",
+          "confidence": 0.999
+        },
+        {
+          "text": "saya pemilih ganjar gk puas kinerja presiden selama 100 hari",
+          "actual": "negative",
+          "predicted": "neutral",
+          "confidence": 0.999
+        },
+        {
+          "text": "pakar komunikasi politik dari universitas gadjah mada ugm nyarwi ahmad memandang perlu ada pembangunan sistem internal komunikasi yang baik alias soli",
+          "actual": "neutral",
+          "predicted": "positive",
+          "confidence": 0.999
+        },
+        {
+          "text": "apa bener abu janda didapuk komisaris jmto banyak legacy yg tdk tepat dilakukan batur tp ttp dipaksakan utk menyenangkan bbrp pihak, mrk tdk sadar eko",
+          "actual": "neutral",
+          "predicted": "positive",
+          "confidence": 0.999
+        },
+        {
+          "text": "ni presiden gabisa bedain mana sarkas, mana basa-basi, mana beneran yakali negara lain ingin belajar program gajelas",
+          "actual": "negative",
+          "predicted": "neutral",
+          "confidence": 0.999
+        }
+      ]
+    },
+    "nusabert": {
+      "name": "NusaBERT",
+      "base": "LazarusNLP/NusaBERT-base",
+      "test": {
+        "accuracy": 0.8022,
+        "correct": 795,
+        "support": 991,
+        "f1_macro": 0.7995,
+        "f1_weighted": 0.8011,
+        "precision_macro": 0.7999,
+        "recall_macro": 0.801,
+        "precision_weighted": 0.8017,
+        "recall_weighted": 0.8022,
+        "per_class": [
+          {
+            "label": "negative",
+            "precision": 0.7817,
+            "recall": 0.8466,
+            "f1": 0.8129,
+            "support": 313
+          },
+          {
+            "label": "neutral",
+            "precision": 0.7669,
+            "recall": 0.7028,
+            "f1": 0.7334,
+            "support": 323
+          },
+          {
+            "label": "positive",
+            "precision": 0.8511,
+            "recall": 0.8535,
+            "f1": 0.8523,
+            "support": 355
+          }
+        ],
+        "confusion": [
+          [
+            265,
+            36,
+            12
+          ],
+          [
+            55,
+            227,
+            41
+          ],
+          [
+            19,
+            33,
+            303
+          ]
+        ]
+      },
+      "top_errors": [
+        {
+          "text": "maaf prabowo gk nyampek otaknya kesini, alutista aja di perancis akhirnya di gugat di arbitrase karena gak bayar yg kontraknya tanpa pengetahuan kemen",
+          "actual": "neutral",
+          "predicted": "negative",
+          "confidence": 0.993
+        },
+        {
+          "text": "dunia berpikir semacam ini yang hilang setidaknya di x ini dari para peleceh beretika preman ke trio bk abad 21 . serasa diri paham politik kontempore",
+          "actual": "neutral",
+          "predicted": "negative",
+          "confidence": 0.993
+        },
+        {
+          "text": "bp presiden yth msih byk anak2 muda brkualitas,agak aneh rasanya jk pemrintahan bp diisi oleh anak2 muda yg dulu sgt2 mghina bp bahkah beri pghargaan ",
+          "actual": "neutral",
+          "predicted": "negative",
+          "confidence": 0.99
+        },
+        {
+          "text": "mantan koruptor saja dibiarkan dapat jabatan, punya masalah saja bisa tiba2 jadi ringan atau hilang karena ada hubungan dengan pemerintah, masa dibila",
+          "actual": "neutral",
+          "predicted": "negative",
+          "confidence": 0.99
+        },
+        {
+          "text": "apalagi masuk ke pemerintahan yang tak berakhlaq iman dan budi pekerti semakin berkembang biak. urusan sumpah sama tuhan nya.. urusan belakangan, yang",
+          "actual": "positive",
+          "predicted": "negative",
+          "confidence": 0.99
+        }
+      ]
+    }
+  },
+  "confidence_hist": {
+    "model": "indobert-p1",
+    "bins": [
+      {
+        "label": "< 50%",
+        "count": 2
+      },
+      {
+        "label": "50–60%",
+        "count": 26
+      },
+      {
+        "label": "60–70%",
+        "count": 17
+      },
+      {
+        "label": "70–80%",
+        "count": 25
+      },
+      {
+        "label": "80–90%",
+        "count": 44
+      },
+      {
+        "label": "90–100%",
+        "count": 877
+      }
+    ]
+  },
+  "history_indobert": [
+    {
+      "epoch": 1,
+      "eval_loss": 0.591483,
+      "eval_accuracy": 0.763875,
+      "eval_f1_macro": 0.74963
+    },
+    {
+      "epoch": 2,
+      "eval_loss": 0.561197,
+      "eval_accuracy": 0.784057,
+      "eval_f1_macro": 0.779357
+    },
+    {
+      "epoch": 3,
+      "eval_loss": 0.590605,
+      "eval_accuracy": 0.817356,
+      "eval_f1_macro": 0.815637
+    },
+    {
+      "epoch": 4,
+      "eval_loss": 0.796107,
+      "eval_accuracy": 0.823411,
+      "eval_f1_macro": 0.822325
+    }
+  ],
+  "best_val": {
+    "indobert-p1": {
+      "epoch": 4,
+      "eval_loss": 0.796107,
+      "eval_accuracy": 0.823411,
+      "eval_f1_macro": 0.822325
+    },
+    "nusabert": {
+      "epoch": 4,
+      "eval_loss": 0.638263,
+      "eval_accuracy": 0.767911,
+      "eval_f1_macro": 0.764544
+    }
+  },
+  "mcnemar": {
+    "both_correct": 746,
+    "indobert_only": 97,
+    "nusabert_only": 49,
+    "both_wrong": 99,
+    "statistic": 15.1301,
+    "p_value": 0.0001,
+    "significant": true
+  }
+}

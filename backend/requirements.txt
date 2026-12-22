@@ -1,0 +1,9 @@
+# Versions tested on this PC with Python 3.14.11 (CPU)
+--extra-index-url https://download.pytorch.org/whl/cpu
+fastapi==0.168.2
+uvicorn[standard]==0.58.0
+pydantic>=2,<3
+transformers==5.27.1
+torch==2.16.0
+safetensors==0.8.0
+huggingface-hub>=1,<2

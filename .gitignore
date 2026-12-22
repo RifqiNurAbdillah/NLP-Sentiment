@@ -1,0 +1,19 @@
+# Model weights must stay on Hugging Face, not GitHub
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+models/
+model_*_terbaik/
+.cache/
+huggingface/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.log
+.pytest_cache/
